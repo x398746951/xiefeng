@@ -207,7 +207,13 @@
   .tab-btn:hover{border-color:var(--accent); color:var(--accent);}
   .tab-btn.active{background:var(--accent); border-color:var(--accent); color:var(--onaccent); font-weight:700;}
 
-.revbar{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.revbar{margin:0;border:0;padding:0;flex:1 1 0;min-width:0}
+.findrow{display:flex;gap:10px;align-items:center}
+.searchbar .findrow #search{flex:1 1 0;min-width:0;width:auto}
+@media(max-width:860px){
+  .findrow{flex-wrap:wrap}
+  .searchbar .findrow #search,.findrow .revbar{flex:1 1 100%;width:100%}
+}
 
 .revbar input::placeholder{color:var(--dim)}
 
@@ -412,23 +418,25 @@
 
 <div id="recipeTab">
 <div class="searchbar">
-  <input id="search" type="text" placeholder="输入物品名，如：电容器 / capacitor / 高级元件…" autocomplete="off">
+  <div class="findrow">
+    <input id="search" type="text" placeholder="搜物品名：电容器 / capacitor / 高级元件…" autocomplete="off">
+    <div class="revbar">
+      <div class="revline">
+        <input id="revq" type="text" placeholder="反查：手上有啥材料，如 废铁 / 废铁:3" autocomplete="off">
+        <div class="revqty" id="revqty">
+          <input id="revn" type="number" min="0" step="1" value="1" title="你手上有几个（对没写 :数量 的材料生效）">
+          <button type="button" class="rqb" data-add="1">+1</button>
+          <button type="button" class="rqb" data-add="5">+5</button>
+          <button type="button" class="rqb" data-add="10">+10</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="revres" id="revres"></div>
   <div class="hint">
     <span id="count"></span>
     <button class="addbtn" id="addBtn">+ 添加配方</button>
 
-  </div>
-  <div class="revbar">
-    <div class="revline">
-      <input id="revq" type="text" placeholder="反查 · 你有什么材料：废铁（多个用逗号；也可直接写 废铁:3）" autocomplete="off">
-      <div class="revqty" id="revqty">
-        <input id="revn" type="number" min="0" step="1" value="1" title="你手上有几个（对没写 :数量 的材料生效）">
-        <button type="button" class="rqb" data-add="1">+1</button>
-        <button type="button" class="rqb" data-add="5">+5</button>
-        <button type="button" class="rqb" data-add="10">+10</button>
-      </div>
-    </div>
-    <div class="revres" id="revres"></div>
   </div>
   <div class="form" id="form">
     <h3>录入新配方</h3>
