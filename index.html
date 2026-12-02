@@ -3637,10 +3637,16 @@ tabbarTick();
       .then(function(b){
         var a = document.createElement("a");
         a.href = URL.createObjectURL(b);
-        a.download = "VEIN配方查询表.html";
+        a.download = "VEIN-recipes.html";
+        a.rel = "noopener";
         document.body.appendChild(a);
         a.click();
         setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        var tip = document.createElement("div");
+        tip.textContent = "已开始下载：VEIN-recipes.html（在浏览器下载列表里）";
+        tip.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a231c;color:#f0e5d0;border:1px solid #e8963a;border-radius:8px;padding:10px 16px;font-size:13px;z-index:9999";
+        document.body.appendChild(tip);
+        setTimeout(function(){ tip.remove(); }, 5000);
       })
       .catch(function(){ location.href = btn.getAttribute("href"); });
   });
