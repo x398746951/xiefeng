@@ -1611,7 +1611,7 @@ const treeOpen = {};
 const codeOpen = {};
 const OPEN_KEY = "vein_recipe_open";
 let openCards = {};
-try { openCards = JSON.parse(localStorage.getItem(OPEN_KEY) || "{}"); } catch(e){ openCards = {}; }
+try { localStorage.removeItem(OPEN_KEY); } catch(e){}
 let userRecipes = [];
 try { userRecipes = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch(e){ userRecipes=[]; }
 let editRecipes = {};
@@ -1969,7 +1969,6 @@ function render(){
       const nm = h.dataset.name;
       const collapsedNow = card.classList.toggle("collapsed");
       openCards[nm] = !collapsedNow;
-      try{ localStorage.setItem(OPEN_KEY, JSON.stringify(openCards)); }catch(e){}
       if(collapsedNow){ card.classList.remove("tree-expanded"); card.classList.remove("calc-open"); }
     });
   });
