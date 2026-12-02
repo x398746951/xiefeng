@@ -410,7 +410,7 @@
     <button class="tab-btn" data-tab="char" onclick="switchTab('char')">角色档案</button>
     <button class="tab-btn" data-tab="skilltab" onclick="switchTab('skilltab')">技能速查</button>
     <span class="tabbar-sep"></span>
-    <a class="tab-btn dltab" href="index.html" download="VEIN配方查询表.html">下载本表</a>
+    <a class="tab-btn dltab" id="dlBtn" href="index.html" download="VEIN配方查询表.html">下载本表</a>
     <a class="tab-btn dltab" href="https://github.com/x398746951/xiefeng" target="_blank" rel="noopener">GitHub 源码</a>
     <span class="tab-author">作者 抖音：<b>谢峰XFzz</b></span>
     <span class="tab-title">VEIN 配方查询表</span>
@@ -3621,6 +3621,30 @@ function tabbarTick(){
 window.addEventListener("scroll", tabbarTick, {passive:true});
 window.addEventListener("resize", tabbarTick);
 tabbarTick();
+</script>
+<script>
+/* 「下载本表」：线上走 fetch 取整页 → Blob 落盘，避免 download 属性被忽略只闪一下；
+   本地 file:// 打开时直接按原链接下载 */
+(function(){
+  var btn = document.getElementById("dlBtn");
+  if(!btn) return;
+  btn.addEventListener("click", function(ev){
+    if(location.protocol === "file:") return;
+    ev.preventDefault();
+    var url = location.origin + location.pathname;
+    fetch(url, {cache: "no-store"})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function(b){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "VEIN配方查询表.html";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      })
+      .catch(function(){ location.href = btn.getAttribute("href"); });
+  });
+})();
 </script>
 </body>
 </html>
