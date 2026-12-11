@@ -2383,7 +2383,7 @@ function stkRowHtml(node, key, st, open){
   if(have > 0) h += '<span class="tn">共 ' + node.need + '</span>';
   h += '<span class="gap ' + (gap > 0 ? 'bad' : 'ok') + '">' + (gap > 0 ? '缺 ' + gap : '✓') + '</span>';
   h += '<span class="g2">'
-     + '<input class="have" type="number" min="0" step="1" data-mat="' + esc(node.nm) + '" value="' + (have || "") + '" placeholder="现有">'
+     + '<input class="have" type="text" inputmode="numeric" autocomplete="off" maxlength="7" data-mat="' + esc(node.nm) + '" value="' + (have || "") + '" placeholder="现有">'
      + '<span class="chips">'
      + '<button class="chip minus" type="button" data-add="' + esc(node.nm) + '" data-n="-1" title="减一">−</button>'
      + '<button class="chip" type="button" data-add="' + esc(node.nm) + '" data-n="1">+1</button>'
@@ -2402,14 +2402,18 @@ function stkRowHtml(node, key, st, open){
   return h;
 }
 
+// 库存只存一份：同一材料在多个分支里出现多行，共用这一个数
+// 不能从输入框回读，否则减一行会被别的行的大值顶回去
 function calcBoxStock(box){
-  const st = {};
-  box.querySelectorAll("input[data-mat]").forEach(function(i){
-    const v = parseInt(i.value || "0", 10);
-    const k = i.dataset.mat;
-    if(v > 0) st[k] = Math.max(st[k] || 0, v);
-  });
-  return st;
+  if(!box.__st) box.__st = {};
+  return box.__st;
+}
+
+function calcBoxSet(box, mat, v){
+  box.__st = box.__st || {};
+  v = parseInt(v, 10);
+  if(!(v > 0)) delete box.__st[mat];
+  else box.__st[mat] = v;
 }
 
 function calcCardCount(el){
@@ -2451,11 +2455,13 @@ function calcBoxRender(box, name, cnt){
 function calcBoxRefresh(box){
   if(!box || !box.__name) return;
   const act = document.activeElement;
-  let fmat = null, fkey = null;
+  let fmat = null, fkey = null, fcaret = null, foldLen = null;
   if(act && act.dataset && act.dataset.mat && act.closest && act.closest(".calcbox") === box){
     fmat = act.dataset.mat;
     const r = act.closest(".stkrow");
     if(r) fkey = r.dataset.key;
+    try{ fcaret = act.selectionStart; }catch(e){ fcaret = null; }
+    foldLen = String(act.value || "").length;
   }
   calcBoxRender(box, box.__name, box.__cnt);
   if(fmat){
@@ -2467,7 +2473,14 @@ function calcBoxRefresh(box){
     }
     if(inp){
       inp.focus();
-      try{ const v = inp.value; inp.setSelectionRange(v.length, v.length); }catch(e){}
+      // 重绘会把光标打回开头，这里按「原位置 + 长度差」还原，不然打字会倒序、退格删不动
+      try{
+        const nlen = String(inp.value || "").length;
+        let pos = (fcaret == null || foldLen == null) ? nlen : fcaret + (nlen - foldLen);
+        if(!(pos >= 0)) pos = nlen;
+        if(pos > nlen) pos = nlen;
+        inp.setSelectionRange(pos, pos);
+      }catch(e){}
     }
   }
 }
@@ -2517,13 +2530,13 @@ grid.addEventListener("click", function(e){
   }
   const chip = e.target.closest ? e.target.closest("[data-add]") : null;
   if(chip){
-    const row = chip.closest(".stkrow");
-    const inp = row ? row.querySelector("input[data-mat]") : null;
-    if(!inp) return;
-    let v = (parseInt(inp.value || "0", 10) || 0) + (parseInt(chip.dataset.n, 10) || 0);
+    const box = chip.closest(".calcbox");
+    if(!box) return;
+    const mat = chip.dataset.add;
+    let v = (Number(calcBoxStock(box)[mat]) || 0) + (parseInt(chip.dataset.n, 10) || 0);
     if(v < 0) v = 0;
-    inp.value = v > 0 ? v : "";
-    calcBoxRefresh(chip.closest(".calcbox"));
+    calcBoxSet(box, mat, v);
+    calcBoxRefresh(box);
     return;
   }
   if(e.target.tagName === "INPUT") return;
@@ -2539,7 +2552,9 @@ grid.addEventListener("click", function(e){
 grid.addEventListener("input", function(e){
   const el = e.target;
   if(el.dataset && el.dataset.mat && el.closest(".calcbox")){
-    calcBoxRefresh(el.closest(".calcbox"));
+    const box = el.closest(".calcbox");
+    calcBoxSet(box, el.dataset.mat, String(el.value || "").replace(/[^\d]/g, ""));
+    calcBoxRefresh(box);
     return;
   }
   if(el.classList && el.classList.contains("qty")){
