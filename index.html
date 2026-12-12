@@ -479,7 +479,7 @@
       <button class="tab-btn" data-tab="char" onclick="switchTab('char')"><span class="ti">👤</span>角色档案</button>
       <button class="tab-btn" data-tab="cheat" onclick="switchTab('cheat')"><span class="ti">🗝️</span>秘籍</button>
     </nav>
-    <div class="sb-foot">
+    <div class="sb-foot" id="dlWrap" style="display:none">
       <a class="tab-btn dltab" id="dlBtn" href="index.html" download="VEIN配方查询表.html"><span class="ti">⬇️</span>下载本表</a>
       <a class="tab-btn dltab" href="https://github.com/x398746951/xiefeng" target="_blank" rel="noopener"><span class="ti">🐙</span>GitHub 源码</a>
     </div>
@@ -2589,12 +2589,16 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
     <div class="fnote">站里第二张脸卡：原名 Gina Inverse，名字改成了<b>冰冰</b>，其余数值一个没动。发型换成 HD_Hair_Female02、发色调到浅金（0.635/0.589/0.556）。键 57 个，比模板少 10 个（Face Young、Cheek、Cheekbone、Eye Whole Depth、Face Heart、Face Center Depth、Nose Whole Width/Size、Lip Depth Lower），多一个 SkinLightness=1。按名字配对、缺的走默认，正常能导；要补齐 67 键对齐版跟我说。</div>
   </div>
   <div class="fcard" style="margin-top:14px">
-    <div class="fhead"><span class="fname">显瘦身材 · 隐藏力量体型</span></div>
-    <pre class="fcode" id="bodyCmd" onclick="copyFace('bodyCmd',this)" title="点一下复制">developermodeon</pre>
-    <pre class="fcode" id="bodyCmd2" style="margin-top:8px" onclick="copyFace('bodyCmd2',this)" title="点一下复制">vein.appearance.hidestrength on</pre>
-    <div class="fnote">游戏里身材是跟<b>力量属性</b>绑的，练上去肩背会变壮。这两条是控制台命令：进入存档前在主界面先把 <b>developermodeon</b> 输进去（连写、没空格），进游戏后按 <b>~</b> 开控制台，再输第二条，人物立刻变纤细。缺点：战斗背包会穿模，在家脱掉就行。想恢复把 on 改成 off。</div>
-  </div>
-</div>
+    <div class="fhead"><span class="fname">显瘦身材 · 关掉力量体型</span></div>
+    <pre class="fcode" id="bodyCmd2" onclick="copyFace('bodyCmd2',this)" title="点一下复制">vein.appearance.hidestrength on</pre>
+    <div class="fnote">
+      <b>1.</b> 设置里把「管理员控制台 / Admin Console」打开（很多人卡在这，不打开按 ~ 没反应；2026 年中之后非管理员敲命令会被直接拒绝）。<br>
+      <b>2.</b> 进游戏按 <b>\\</b> 开管理菜单，或按 <b>~</b> 开控制台；键盘不是美式布局的，~ 换成 <b>^</b>、<b>PgUp</b>、<b>#</b> 试试。<br>
+      <b>3.</b> 粘上面那条命令回车，人物立刻变瘦；想恢复把 on 改成 off。<br>
+      <b>缺点：</b>战斗背包会穿模，在家脱掉就行。<br>
+      <b>还有一条路：</b>主界面先输 <b>developermodeon</b>（连写、中间不能有空格），部分版本靠它才出控制台。
+    </div>
+  </div></div>
 
 <div id="skillsTab" style="display:none;padding:20px;max-width:900px;margin:0 auto">
   <h2 style="color:var(--accent);margin-bottom:16px">技能属性</h2>
@@ -3867,6 +3871,27 @@ tabbarTick();
         setTimeout(function(){ tip.remove(); }, 5000);
       })
       .catch(function(){ location.href = btn.getAttribute("href"); });
+  });
+})();
+</script>
+<script>
+/* 下载/源码入口默认隐藏：页面里连打 xiefeng 才出现，本标签页关掉就再藏起来 */
+(function(){
+  var wrap = document.getElementById("dlWrap");
+  if(!wrap) return;
+  var KEY = "vein_dl_unlock";
+  function show(){
+    wrap.style.display = "";
+    try{ sessionStorage.setItem(KEY, "1"); }catch(e){}
+  }
+  try{ if(sessionStorage.getItem(KEY) === "1") show(); }catch(e){}
+  var buf = "";
+  document.addEventListener("keydown", function(e){
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = (e.key || "").toLowerCase();
+    if(k.length !== 1) return;
+    buf = (buf + k).slice(-12);
+    if(buf.indexOf("xiefeng") >= 0){ buf = ""; show(); }
   });
 })();
 </script>
