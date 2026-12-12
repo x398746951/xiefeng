@@ -3875,16 +3875,16 @@ tabbarTick();
 })();
 </script>
 <script>
-/* 下载/源码入口默认隐藏：页面里连打 xiefeng 才出现，本标签页关掉就再藏起来 */
+/* 下载/源码入口默认隐藏：连打 xiefeng 临时出现 20 秒，刷新一定回到隐藏 */
 (function(){
   var wrap = document.getElementById("dlWrap");
   if(!wrap) return;
-  var KEY = "vein_dl_unlock";
+  var timer = null;
   function show(){
     wrap.style.display = "";
-    try{ sessionStorage.setItem(KEY, "1"); }catch(e){}
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){ wrap.style.display = "none"; }, 20000);
   }
-  try{ if(sessionStorage.getItem(KEY) === "1") show(); }catch(e){}
   var buf = "";
   document.addEventListener("keydown", function(e){
     if(e.ctrlKey || e.metaKey || e.altKey) return;
@@ -3892,6 +3892,11 @@ tabbarTick();
     if(k.length !== 1) return;
     buf = (buf + k).slice(-12);
     if(buf.indexOf("xiefeng") >= 0){ buf = ""; show(); }
+  });
+  /* 点过下载或源码，5 秒后收回，避免一直挂在侧栏 */
+  wrap.addEventListener("click", function(){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){ wrap.style.display = "none"; }, 5000);
   });
 })();
 </script>
