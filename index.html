@@ -57,12 +57,12 @@
   .addbtn:hover{background:var(--accent2);}
 
   .grid{display:block; margin-top:8px;}
-  .split{flex:1 1 auto; min-height:0; display:flex; gap:16px; align-items:stretch; margin-top:8px;}
-  .split-list{flex:1 1 55%; min-width:0; overflow-y:auto; min-height:0;}
-  .split-detail{flex:1 1 45%; min-width:320px; overflow-y:auto; min-height:0; background:var(--ui-card); border:1px solid var(--ui-line); border-radius:14px; padding:16px;}
+  .split{flex:1 1 auto; min-height:0; display:flex; gap:16px; align-items:flex-start; overflow:hidden; margin-top:8px;}
+  .split-list{flex:1 1 55%; min-width:0; overflow-y:auto; min-height:0; align-self:stretch;}
+  .split-detail{flex:0 1 45%; min-width:320px; overflow-y:auto; min-height:0; max-height:100%; background:var(--ui-card); border:1px solid var(--ui-line); border-radius:14px; padding:16px; align-self:flex-start;}
   .split-detail:has(.card){background:transparent; border-color:transparent;}
-  .split-detail .card{width:100%; min-height:100%;}
-  .detail-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:328px; padding:20px; color:var(--dim); text-align:center;}
+  .split-detail .card{width:100%;}
+  .detail-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:240px; padding:20px; color:var(--dim); text-align:center;}
   .detail-empty .de-ic{font-size:28px; opacity:.7;}
   .detail-empty .de-t{font-size:15px; font-weight:600; color:var(--text);}
   .detail-empty .de-s{font-size:12px;}
@@ -3106,7 +3106,7 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
   .tab-btn.active{background:var(--ui-chip-on-bg); border-color:var(--ui-chip-on-line) !important; color:var(--ui-chip-on-txt); box-shadow:none}
 }
 /* 配方查询 */
-#recipeTab{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; height:calc(100vh - 32px)}
+#recipeTab{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; height:calc(100vh - 32px); overflow:hidden}
 .searchbar{background:transparent; padding:14px 0 10px}
 .searchbar input{background:var(--ui-card); border:1px solid var(--ui-line); border-radius:12px; font-size:14px; color:var(--ui-txt); transition:background .15s ease,border-color .15s ease}
 .searchbar input:focus{background:var(--ui-card); border-color:var(--accent)}
