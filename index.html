@@ -2975,6 +2975,12 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
   .cat-title.alt{color:#8a8f99;}
   .card.pending{opacity:1;}
   .stkrow{border-bottom-color:rgba(180,186,194,.45);}
+  .cat-block{background:#ffffff; border:1px solid var(--ui-line); border-radius:16px; padding:14px 16px;}
+  .cat-block .card{background:#e6e8ec; border-color:#d8dbe1;}
+  .cat-block .card:hover{border-color:#c9cdd4;}
+  .cat-block .card .name{color:#16181c; font-weight:700;}
+  .mat, .tool-tag{background:#eceef1; border-color:#d8dbe1; color:#16181c;}
+  .split-detail{background:#ffffff; border-color:var(--ui-line2);}
 }
 
 /* ===== UI 精修：秘籍 / 攻略 参考 cook.yunyoujun.cn 的克制卡片风 ===== */
@@ -3119,7 +3125,7 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
 .card.collapsed:hover{border-color:var(--ui-chip-on-line)}
 .cardhead .name{font-size:15px; font-weight:600; color:var(--ui-txt)}
 .card .en, .cardhead .en{color:var(--ui-txt2)}
-.mat, .tool-tag{background:var(--ui-soft); border:1px solid var(--ui-line); border-radius:999px; padding:3px 10px; font-size:12.5px}
+.mat, .tool-tag{background:var(--ui-soft); border:1px solid var(--ui-line); border-radius:999px; padding:3px 10px; font-size:12.5px; color:var(--ui-txt); font-weight:500}
 .mat b{color:var(--ui-chip-on-txt)}
 .raw{background:var(--ui-chip-on-bg); border:1px solid var(--ui-chip-on-line); border-radius:999px; color:var(--ui-chip-on-txt); padding:3px 10px; font-size:12.5px}
 .raw b{color:var(--ui-chip-on-txt)}
