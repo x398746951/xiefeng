@@ -87,6 +87,8 @@
   .card.pending{border-left-color:var(--line2); opacity:.92;}
   .cardhead{display:flex; justify-content:space-between; align-items:baseline; gap:6px; cursor:pointer;}
   .cardhead .name{font-size:18px; font-weight:bold;}
+  .cardhead .ic{font-size:15px; margin-right:6px; line-height:1; flex:0 0 auto;}
+  .card.collapsed .cardhead .ic{font-size:14px;}
   .card.collapsed{padding:10px 12px; cursor:pointer; border-left-width:3px;}
   .card.collapsed > *:not(.cardhead){display:none;}
   .card.collapsed .cardhead .name{font-size:15px;}
@@ -1937,7 +1939,7 @@ function render(){
     const delHtml = it.user ? `<br><button class="del" data-del="${esc(it.name)}">删除这条录入</button>` : "";
     return `<div class="card ${cls}${treeOpen[it.name]?" tree-expanded":""}${openCards[it.name]?"":" collapsed"}" data-card="${esc(it.name)}">
       <div class="cardhead" data-name="${esc(it.name)}" title="点一下展开 / 收起">
-        <div><span class="name">${hlMark(it.name, q)}</span> <span class="en">${hlMark(it.en||"", q)}</span></div><span class="cx"></span>
+        <div><span class="ic">${CAT_ICON[classify(it.name)]||"📦"}</span><span class="name">${hlMark(it.name, q)}</span> <span class="en">${hlMark(it.en||"", q)}</span></div><span class="cx"></span>
       </div>
       ${matsHtml}
       ${treeHtml}
