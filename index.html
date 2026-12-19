@@ -191,9 +191,9 @@
   .raw b{color:var(--accent2); margin-left:4px;}
   .meta{font-size:12px; color:var(--dim); margin-top:10px; display:flex; gap:12px; flex-wrap:wrap;}
   .codeline{font-size:12px; color:var(--dim); margin-top:8px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;}
-  .icode{font-family:Consolas,monospace; font-size:12px; color:var(--good); cursor:pointer; border-bottom:1px dashed var(--ui-line2); padding-bottom:1px; word-break:break-all;}
-  .icode:hover{color:var(--good2); border-bottom-color:var(--good);}
-  .icode.done{color:#e8f0ea; background:#3d6050; border-bottom-color:transparent; padding:1px 6px; border-radius:3px;}
+  .icode{font-family:Consolas,monospace; font-size:12px; color:var(--accent); cursor:pointer; border-bottom:1px dashed var(--ui-line2); padding-bottom:1px; word-break:break-all;}
+  .icode:hover{color:var(--accent2); border-bottom-color:var(--accent2);}
+  .icode.done{color:var(--onaccent); background:var(--accent); border-bottom-color:transparent; padding:1px 6px; border-radius:3px;}
   .del{
     background:none; border:none; color:var(--red); font-size:13px; cursor:pointer;
     margin-top:8px; padding:0;
@@ -235,7 +235,7 @@
 .codetoggle.open::before{content:"▼ ";}
 .codebox{display:none;margin:3px 0 2px 10px;font-size:12px;line-height:1.7;}
 .codebox.show{display:block;}
-.cmark-ok{color:var(--good);font-weight:700;}
+.cmark-ok{color:var(--accent);font-weight:700;}
 .cmark-q{color:var(--accent);font-weight:700;}
 .chint{color:var(--dim);font-size:11px;}
 .tree-row{white-space:nowrap;color:#ccc;display:flex;align-items:center;}
@@ -3142,8 +3142,8 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
 .tree-row{color:var(--ui-txt2)}
 .tree-name{color:var(--ui-txt)}
 .tree-prefix{color:var(--ui-txt2); opacity:.55}
-.tree-toggle, .codetoggle{color:var(--ui-txt2)}
-.tree-toggle:hover{color:var(--ui-chip-on-txt)}
+.tree-toggle, .codetoggle{color:var(--accent)}
+.tree-toggle:hover, .codetoggle:hover{color:var(--ui-chip-on-txt)}
 .stkres{background:var(--ui-chip-on-bg); border:1px solid var(--ui-chip-on-line); color:var(--ui-chip-on-txt); border-radius:12px}
 .stopedit, .form{background:var(--ui-card); border:1px solid var(--ui-line); border-radius:14px}
 .form input, .form textarea{background:var(--ui-soft); border:1px solid var(--ui-line); border-radius:10px; color:var(--ui-txt)}
