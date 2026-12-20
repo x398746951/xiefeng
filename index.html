@@ -1901,6 +1901,15 @@ function render(){
     list = all;
   }
 
+  let _codeMap = null;
+  const codeByName = (n) => {
+    if(_codeMap === null){
+      _codeMap = new Map();
+      if(typeof IDATA !== "undefined" && IDATA) IDATA.forEach(x=>_codeMap.set(x.zh, x.code));
+    }
+    return _codeMap.get(n);
+  };
+
   const renderCard = (it) => {
     const cls = it.user ? "pending" : (it.confirmed ? "confirmed" : "pending");
     const badge = it.user ? '<span class="badge user">我的录入</span>'
@@ -1938,11 +1947,7 @@ function render(){
 
     const toolHtml = it.tool ? `<div class="label">需要工具</div><div class="tool"><span class="tool-tag">${esc(it.tool)}</span></div>` : "";
     // 物品代码：默认收起，点一下才展开（不占版面）；已测试 / 未测试
-    const bagCode = (function(){
-      if(typeof IDATA === "undefined" || !IDATA) return null;
-      for(let k=0;k<IDATA.length;k++){ if(IDATA[k].zh === it.name) return IDATA[k].code; }
-      return null;
-    })();
+    const bagCode = (typeof IDATA === "undefined" || !IDATA) ? null : codeByName(it.name);
     const showCode = it.code || bagCode;
     const isOk = it.code ? (it.qc === 0 ? false : true) : true;
     // 建造类配方做出来的东西是盖在地上的，不是背包里的物品，GiveItem 刷不出来
@@ -2171,16 +2176,21 @@ function render(){
     bindActions(detailPane);
   }
 
-  grid.querySelectorAll(".cardhead").forEach(h=>{
-    h.addEventListener("click", ev=>{
+  if(!grid.__cardDelegate){
+    grid.__cardDelegate = true;
+    grid.addEventListener("click", ev=>{
       if(ev.target.closest("button") || ev.target.closest("input")) return;
-      const card = h.closest(".card");
-      const nm = h.dataset.name;
-      grid.querySelectorAll(".card.active").forEach(c=>c.classList.remove("active"));
-      card.classList.add("active");
+      const cardEl = ev.target.closest(".card");
+      if(!cardEl) return;
+      const head = cardEl.querySelector(".cardhead");
+      if(!head) return;
+      const nm = head.dataset.name;
+      const old = grid.querySelector(".card.active");
+      if(old) old.classList.remove("active");
+      cardEl.classList.add("active");
       renderDetail(nm);
     });
-  });
+  }
 
   emptyEl.style.display = list.length ? "none" : "block";
   countEl.textContent = `共 ${list.length} 条`;
