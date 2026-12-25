@@ -3264,7 +3264,7 @@ window.addEventListener("load", function(){ try{ render(); }catch(e){} });
     <h3>物品代码 · 中文对照</h3>
     <p>全部来自你的截图和那张指令表，每个类名都对着游戏核对过。上面那排按钮点一下按分类筛，<b>点一下绿色那行就能复制整条命令</b>，粘到 <b>~</b> 控制台回车就行。数量默认 <b>1</b>，想多刷就把末尾数字改大，比如把 1 改成 20。<b style="color:var(--hi)">列间的竖线可以左右拖调列宽（移上去会变橙）。</b></p>
     <div class="cchips" id="iChips"></div>
-    <input id="iq" placeholder="搜中文名，例如：披萨铲 / 狩猎背心 / 防水头灯">
+    <input id="iq" placeholder="搜中文名，例如：披萨铲 / 狩猎背心 / 防水头灯" autocomplete="off" autocorrect="off" spellcheck="false">
     <div class="iveh" id="ivehHint" style="display:none"><b>载具没有控制台命令，GiveItem 刷不出来（已实测无效）。</b>出车只能这么来：控制台输 <b>openadminmenu</b> 开管理员菜单 → 在「选择载具」下拉里选下面这一条（车生成在你附近）。车出来后别急着开，<b>走到车旁边</b>先输 <b>FillFuel</b> 加满油、再输 <b>RepairMyVehicle</b> 把车况修好，不然开出去容易趴窝。下面点的复制只是<b>类名</b>，拿去菜单里对照着找车用。</div>
     <div class="itable" id="iTable"></div>
     <div class="icnt" id="iCnt"></div>
@@ -4149,6 +4149,35 @@ tabbarTick();
     if(timer) clearTimeout(timer);
     timer = setTimeout(function(){ wrap.style.display = "none"; }, 5000);
   });
+})();
+</script>
+<script>
+/* 每次打开/刷新：所有搜索框从空开始，浏览器会话恢复或刷新带回来的旧输入一律清掉 */
+(function(){
+  var TXT = ["search","revq","iq","gSearch","wSearch","fName","fEn","fTool","fTime","gtTitle","gtTags"];
+  var NUM = ["revn"];
+  function clearAll(){
+    TXT.forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.setAttribute("autocomplete","off");
+      if(el.value === "") return;
+      el.value = "";
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+    NUM.forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el || el.value === "1") return;
+      el.value = "1";
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+    var rq = document.getElementById("revq");
+    if(rq) rq.dispatchEvent(new Event("input", {bubbles:true}));
+  }
+  document.addEventListener("DOMContentLoaded", function(){ clearAll(); setTimeout(clearAll, 80); });
+  window.addEventListener("load", function(){ clearAll(); });
+  window.addEventListener("pageshow", function(e){ if(e.persisted) clearAll(); });
 })();
 </script>
 </body>
